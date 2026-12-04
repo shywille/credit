@@ -584,17 +584,39 @@ body {
   position: absolute;
   inset: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  background: rgba(8, 8, 12, 0.62);
-  text-align: center;
-  padding: 16px;
+  background: rgba(8, 8, 12, 0.7);
+  padding: 14px;
 }
 
 .game-overlay[hidden] {
   display: none;
+}
+
+.game-over-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  max-width: 100%;
+}
+
+.game-over-avatar {
+  width: clamp(72px, 13vw, 100px);
+  max-height: 112px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.8));
+}
+
+.game-over-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 8px;
 }
 
 .game-over-title {
@@ -718,9 +740,14 @@ body {
       <div class="game-stage" id="gameStage">
         <canvas id="gameCanvas"></canvas>
         <div class="game-overlay" id="gameOverlay" hidden>
-          <div class="game-over-title">GAME OVER</div>
-          <div class="game-over-sub" id="gameOverScore">Skor: 0</div>
-          <button type="button" class="game-retry-btn" id="gameRetryBtn">↻ Main Lagi</button>
+          <div class="game-over-box">
+            <img class="game-over-avatar" id="gameOverAvatar" alt="Avatar" />
+            <div class="game-over-info">
+              <div class="game-over-title">GAME OVER</div>
+              <div class="game-over-sub" id="gameOverScore">Skor: 0</div>
+              <button type="button" class="game-retry-btn" id="gameRetryBtn">↻ Main Lagi</button>
+            </div>
+          </div>
         </div>
       </div>
       <div class="game-hint">Ketuk area game atau tekan Spasi / ↑ untuk lompat • Esc untuk tutup</div>
@@ -1078,6 +1105,7 @@ const BASE_SPEED_PX_PER_SEC = 58;
 const SPEED_OPTIONS = [0.75, 1, 1.5, 2];
 let speedIndex = 1;
 let isPaused = false;
+let pausedByGame = false;
 let blockHeight = 0;
 let offsetY = window.innerHeight * 0.85;
 let lastTimestamp = null;
@@ -1108,7 +1136,7 @@ function animate(timestamp) {
   const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
   lastTimestamp = timestamp;
 
-  if (!isPaused && blockHeight > 0) {
+  if (!isPaused && !pausedByGame && blockHeight > 0) {
     offsetY -= BASE_SPEED_PX_PER_SEC * SPEED_OPTIONS[speedIndex] * dt;
     if (offsetY <= -blockHeight) {
       offsetY += blockHeight;
@@ -1606,6 +1634,7 @@ requestAnimationFrame(animate);
   const closeBtn = document.getElementById("closeGameBtn");
   const retryBtn = document.getElementById("gameRetryBtn");
   const overlay = document.getElementById("gameOverlay");
+  const overAvatarEl = document.getElementById("gameOverAvatar");
   const overScoreEl = document.getElementById("gameOverScore");
   const scoreEl = document.getElementById("gameScore");
   const bestEl = document.getElementById("gameBest");
@@ -1678,6 +1707,9 @@ requestAnimationFrame(animate);
       avatarReady = true;
     };
     avatarImg.src = FLOAT_STICKERS[idx];
+    if (overAvatarEl) {
+      overAvatarEl.src = FLOAT_STICKERS[idx];
+    }
     if (avatarImg.complete && avatarImg.naturalWidth > 0) {
       avatarReady = true;
     }
@@ -1750,6 +1782,7 @@ requestAnimationFrame(animate);
 
   function openGame() {
     isOpen = true;
+    pausedByGame = true;
     modal.hidden = false;
     resizeCanvasDPR();
     pickRandomAvatar();
@@ -1761,6 +1794,7 @@ requestAnimationFrame(animate);
 
   function closeGame() {
     isOpen = false;
+    pausedByGame = false;
     modal.hidden = true;
     if (rafId) {
       cancelAnimationFrame(rafId);
