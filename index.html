@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Post Credit — Kepanitiaan S. Kep.</title>
+  <title>Kelompok 1 Kelurahan Cirendang</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -351,18 +351,30 @@ body {
   left: 0;
   width: clamp(54px, 6.2vw, 84px);
   opacity: 0;
+  pointer-events: none;
+  touch-action: none;
   will-change: transform, opacity;
   transition: opacity 1.4s ease-in-out;
 }
 
 .floating-sprite.visible {
   opacity: 0.92;
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.floating-sprite.grabbed {
+  opacity: 1;
+  cursor: grabbing;
+  transition: opacity 0.15s ease;
 }
 
 .floating-sprite img {
   width: 100%;
   height: auto;
   display: block;
+  -webkit-user-drag: none;
+  user-select: none;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
   animation: floatTiltLoop var(--tilt-duration, 3.6s) ease-in-out infinite alternate;
 }
@@ -468,6 +480,163 @@ body {
   }
 }
 
+/* =========================================================
+   Mini-Game Modal (Dino-style Sticker Jump over Boxes)
+   ========================================================= */
+.game-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(6, 6, 10, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.game-modal[hidden] {
+  display: none;
+}
+
+.game-card {
+  width: min(94vw, 740px);
+  background: rgba(14, 14, 20, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 14px 16px 12px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.game-title {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(0.92rem, 2vw, 1.12rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--text-role);
+}
+
+.game-scores {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.game-scores .best-score {
+  color: var(--text-role);
+}
+
+.game-close-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.game-close-btn:hover {
+  background: rgba(255, 90, 90, 0.26);
+  border-color: rgba(255, 130, 130, 0.6);
+}
+
+.game-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: radial-gradient(ellipse at top, #181a24 0%, #0b0b10 100%);
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+#gameCanvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 300;
+  display: block;
+}
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(8, 8, 12, 0.62);
+  text-align: center;
+  padding: 16px;
+}
+
+.game-overlay[hidden] {
+  display: none;
+}
+
+.game-over-title {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #ffffff;
+}
+
+.game-over-sub {
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.game-retry-btn {
+  appearance: none;
+  border: 1px solid rgba(230, 201, 137, 0.75);
+  background: rgba(230, 201, 137, 0.18);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 8px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.game-retry-btn:hover {
+  background: rgba(230, 201, 137, 0.34);
+  transform: scale(1.03);
+}
+
+.game-hint {
+  text-align: center;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.03em;
+}
+
 @media (max-width: 640px) {
   .credit-group {
     margin-bottom: 2.4rem;
@@ -535,6 +704,29 @@ body {
     <span>Ketuk layar untuk memutar musik</span>
   </button>
 
+  <!-- Mini-Game Modal -->
+  <div class="game-modal" id="gameModal" hidden role="dialog" aria-modal="true" aria-label="Mini Game Lompat Kotak">
+    <div class="game-card">
+      <div class="game-header">
+        <div class="game-title">🎮 LOMPAT KOTAK</div>
+        <div class="game-scores">
+          <span>SKOR <span id="gameScore">00000</span></span>
+          <span class="best-score">TERBAIK <span id="gameBest">00000</span></span>
+        </div>
+        <button type="button" class="game-close-btn" id="closeGameBtn" title="Tutup Game (Esc)">✕ Tutup</button>
+      </div>
+      <div class="game-stage" id="gameStage">
+        <canvas id="gameCanvas"></canvas>
+        <div class="game-overlay" id="gameOverlay" hidden>
+          <div class="game-over-title">GAME OVER</div>
+          <div class="game-over-sub" id="gameOverScore">Skor: 0</div>
+          <button type="button" class="game-retry-btn" id="gameRetryBtn">↻ Main Lagi</button>
+        </div>
+      </div>
+      <div class="game-hint">Ketuk area game atau tekan Spasi / ↑ untuk lompat • Esc untuk tutup</div>
+    </div>
+  </div>
+
   <!-- Subtle Auto-Hiding Cinema Controls -->
   <aside class="controls" id="controls" aria-label="Kontrol Kredit">
     <button type="button" class="ctrl-btn" id="musicBtn" title="Putar / Hentikan Musik (M)">
@@ -548,8 +740,9 @@ body {
     <button type="button" class="ctrl-btn" id="speedBtn" title="Ubah Kecepatan">
       <span>Kecepatan: <strong id="speedLabel">1x</strong></span>
     </button>
-    <button type="button" class="ctrl-btn" id="layoutBtn" title="Ubah Tampilan Grid Foto">
-      <span id="layoutLabel">Grid: 3 Vertikal</span>
+    <button type="button" class="ctrl-btn" id="playGameBtn" title="Mainkan Mini Game">
+      <span>🎮</span>
+      <span>Play Game</span>
     </button>
     <button type="button" class="ctrl-btn" id="restartBtn" title="Ulang dari Awal">
       <span>↺ Ulang</span>
@@ -749,8 +942,7 @@ const playPauseIcon = document.getElementById("playPauseIcon");
 const playPauseLabel = document.getElementById("playPauseLabel");
 const speedBtn = document.getElementById("speedBtn");
 const speedLabel = document.getElementById("speedLabel");
-const layoutBtn = document.getElementById("layoutBtn");
-const layoutLabel = document.getElementById("layoutLabel");
+const playGameBtn = document.getElementById("playGameBtn");
 const restartBtn = document.getElementById("restartBtn");
 const fullscreenBtn = document.getElementById("fullscreenBtn");
 const bgm = document.getElementById("bgm");
@@ -951,12 +1143,6 @@ function cycleSpeed() {
   showControlsTemporarily();
 }
 
-function toggleLayout() {
-  const isColumns = bgGrid.classList.toggle("columns-mode");
-  layoutLabel.textContent = isColumns ? "Grid: 3 Kolom" : "Grid: 3 Vertikal";
-  showControlsTemporarily();
-}
-
 function restartCredits() {
   offsetY = window.innerHeight * 0.85;
   renderPosition();
@@ -977,7 +1163,6 @@ function toggleFullscreen() {
 
 playPauseBtn.addEventListener("click", togglePlayPause);
 speedBtn.addEventListener("click", cycleSpeed);
-layoutBtn.addEventListener("click", toggleLayout);
 restartBtn.addEventListener("click", restartCredits);
 fullscreenBtn.addEventListener("click", toggleFullscreen);
 
@@ -1103,6 +1288,10 @@ viewport.addEventListener("pointercancel", endDrag);
 
 window.addEventListener("mousemove", showControlsTemporarily);
 window.addEventListener("keydown", (e) => {
+  const gameModalEl = document.getElementById("gameModal");
+  if (gameModalEl && !gameModalEl.hidden) {
+    return;
+  }
   if (e.code === "Space") {
     e.preventDefault();
     togglePlayPause();
@@ -1176,18 +1365,57 @@ requestAnimationFrame(animate);
 
     const img = document.createElement("img");
     img.alt = "";
+    img.draggable = false;
     img.decoding = "async";
     wrapper.appendChild(img);
     layer.appendChild(wrapper);
 
     let active = false;
+    let isGrabbed = false;
+    let isThrown = false;
     let x = 0;
     let y = 0;
     let vx = 0;
     let vy = 0;
+    let baseScale = 1;
     let lastTime = null;
+    let fadeTimer = null;
+    let despawnTimer = null;
+    let respawnTimer = null;
+
+    // Pointer drag / throw state
+    let pointerOffsetX = 0;
+    let pointerOffsetY = 0;
+    let pointerSamples = [];
+
+    function clearLifecycleTimers() {
+      clearTimeout(fadeTimer);
+      clearTimeout(despawnTimer);
+      clearTimeout(respawnTimer);
+    }
+
+    function applyTransform(scaleMultiplier = 1) {
+      const s = baseScale * scaleMultiplier;
+      wrapper.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${s.toFixed(3)})`;
+    }
+
+    function scheduleFadeOut(visibleMs) {
+      clearLifecycleTimers();
+      fadeTimer = setTimeout(() => {
+        if (isGrabbed) return;
+        wrapper.classList.remove("visible");
+        despawnTimer = setTimeout(() => {
+          if (isGrabbed) return;
+          active = false;
+          isThrown = false;
+          const pauseMs = randRange(500, 2000);
+          respawnTimer = setTimeout(spawn, pauseMs);
+        }, 1450);
+      }, visibleMs);
+    }
 
     function spawn() {
+      clearLifecycleTimers();
       const marginX = Math.min(90, window.innerWidth * 0.12);
       const marginY = Math.min(90, window.innerHeight * 0.12);
       const maxX = Math.max(marginX + 20, window.innerWidth - marginX - 84);
@@ -1200,14 +1428,14 @@ requestAnimationFrame(animate);
       const speed = randRange(10, 22);
       vx = Math.cos(angle) * speed;
       vy = Math.sin(angle) * speed;
+      isThrown = false;
 
       img.src = drawNextStickerSrc();
       img.style.setProperty("--tilt-duration", `${randRange(2.8, 4.4).toFixed(2)}s`);
       img.style.animationDelay = `${(-randRange(0, 3.5)).toFixed(2)}s`;
 
-      const scale = randRange(0.84, 1.08);
-      wrapper.dataset.scale = scale.toFixed(3);
-      wrapper.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+      baseScale = randRange(0.84, 1.08);
+      applyTransform(1);
 
       active = true;
       lastTime = null;
@@ -1218,45 +1446,576 @@ requestAnimationFrame(animate);
         });
       });
 
-      const visibleDuration = randRange(4800, 7800);
-      setTimeout(() => {
-        wrapper.classList.remove("visible");
-        setTimeout(() => {
-          active = false;
-          const pauseMs = randRange(500, 2000);
-          setTimeout(spawn, pauseMs);
-        }, 1450);
-      }, visibleDuration);
+      scheduleFadeOut(randRange(4800, 7800));
     }
 
+    wrapper.addEventListener("pointerdown", (e) => {
+      if (!active) return;
+      e.stopPropagation();
+      e.preventDefault();
+      clearLifecycleTimers();
+
+      isGrabbed = true;
+      isThrown = false;
+      wrapper.classList.add("visible", "grabbed");
+      wrapper.style.zIndex = "8";
+
+      try {
+        wrapper.setPointerCapture(e.pointerId);
+      } catch (_) {}
+
+      pointerOffsetX = e.clientX - x;
+      pointerOffsetY = e.clientY - y;
+      pointerSamples = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
+      applyTransform(1.14);
+      showControlsTemporarily();
+    });
+
+    wrapper.addEventListener("pointermove", (e) => {
+      if (!isGrabbed) return;
+      e.stopPropagation();
+      x = e.clientX - pointerOffsetX;
+      y = e.clientY - pointerOffsetY;
+
+      const now = performance.now();
+      pointerSamples.push({ x: e.clientX, y: e.clientY, t: now });
+      while (pointerSamples.length > 2 && now - pointerSamples[0].t > 110) {
+        pointerSamples.shift();
+      }
+      applyTransform(1.14);
+    });
+
+    function releaseSticker(e) {
+      if (!isGrabbed) return;
+      e.stopPropagation();
+      isGrabbed = false;
+      wrapper.classList.remove("grabbed");
+      wrapper.style.zIndex = "";
+
+      try {
+        wrapper.releasePointerCapture(e.pointerId);
+      } catch (_) {}
+
+      const now = performance.now();
+      while (pointerSamples.length > 2 && now - pointerSamples[0].t > 130) {
+        pointerSamples.shift();
+      }
+
+      let throwVx = 0;
+      let throwVy = 0;
+      if (pointerSamples.length >= 2) {
+        const first = pointerSamples[0];
+        const last = pointerSamples[pointerSamples.length - 1];
+        const dtSec = Math.max((last.t - first.t) / 1000, 0.016);
+        throwVx = (last.x - first.x) / dtSec;
+        throwVy = (last.y - first.y) / dtSec;
+      }
+
+      const throwSpeed = Math.hypot(throwVx, throwVy);
+      if (throwSpeed > 80) {
+        const maxSpeed = 1800;
+        if (throwSpeed > maxSpeed) {
+          const ratio = maxSpeed / throwSpeed;
+          throwVx *= ratio;
+          throwVy *= ratio;
+        }
+        vx = throwVx;
+        vy = throwVy;
+      } else {
+        // Quick tap without dragging: fling away in a playful random direction
+        const angle = randRange(0, Math.PI * 2);
+        const tapImpulse = randRange(420, 680);
+        vx = Math.cos(angle) * tapImpulse;
+        vy = Math.sin(angle) * tapImpulse;
+      }
+
+      isThrown = true;
+      lastTime = null;
+      applyTransform(1);
+      scheduleFadeOut(randRange(3800, 5600));
+    }
+
+    wrapper.addEventListener("pointerup", releaseSticker);
+    wrapper.addEventListener("pointercancel", releaseSticker);
+
     function tick(ts) {
-      if (active) {
+      if (active && !isGrabbed) {
         if (lastTime !== null) {
-          const dt = Math.min((ts - lastTime) / 1000, 0.1);
+          const dt = Math.min((ts - lastTime) / 1000, 0.05);
           x += vx * dt;
           y += vy * dt;
 
-          const pad = 24;
-          const maxX = Math.max(pad + 10, window.innerWidth - 96);
-          const maxY = Math.max(pad + 10, window.innerHeight - 96);
-          if (x < pad || x > maxX) vx = -vx;
-          if (y < pad || y > maxY) vy = -vy;
+          if (isThrown) {
+            // Smooth air resistance slowing the throw back down into a gentle float
+            const drag = Math.pow(0.22, dt);
+            vx *= drag;
+            vy *= drag;
+            if (Math.hypot(vx, vy) <= 22) {
+              isThrown = false;
+            }
+          }
 
-          const scale = wrapper.dataset.scale || "1";
-          wrapper.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale})`;
+          const pad = 16;
+          const spriteW = wrapper.offsetWidth || 76;
+          const spriteH = wrapper.offsetHeight || 76;
+          const maxX = Math.max(pad + 10, window.innerWidth - spriteW - pad);
+          const maxY = Math.max(pad + 10, window.innerHeight - spriteH - pad);
+          const bounce = isThrown ? 0.82 : 1;
+
+          if (x < pad) {
+            x = pad;
+            vx = Math.abs(vx) * bounce;
+          } else if (x > maxX) {
+            x = maxX;
+            vx = -Math.abs(vx) * bounce;
+          }
+
+          if (y < pad) {
+            y = pad;
+            vy = Math.abs(vy) * bounce;
+          } else if (y > maxY) {
+            y = maxY;
+            vy = -Math.abs(vy) * bounce;
+          }
+
+          applyTransform(1);
         }
         lastTime = ts;
+      } else {
+        lastTime = null;
       }
       requestAnimationFrame(tick);
     }
 
     requestAnimationFrame(tick);
-    setTimeout(spawn, initialDelayMs);
+    respawnTimer = setTimeout(spawn, initialDelayMs);
   }
 
   // 6 staggered random slots so all 14 stickers drift & appear naturally
   [250, 1200, 2200, 3300, 4400, 5600].forEach((delay) => {
     createSlot(delay);
+  });
+})();
+
+// =========================================================
+// Mini-Game: Dino-Style Sticker Jump Over Boxes
+// =========================================================
+(function initMiniGame() {
+  const modal = document.getElementById("gameModal");
+  const canvas = document.getElementById("gameCanvas");
+  const closeBtn = document.getElementById("closeGameBtn");
+  const retryBtn = document.getElementById("gameRetryBtn");
+  const overlay = document.getElementById("gameOverlay");
+  const overScoreEl = document.getElementById("gameOverScore");
+  const scoreEl = document.getElementById("gameScore");
+  const bestEl = document.getElementById("gameBest");
+  const stageEl = document.getElementById("gameStage");
+
+  if (!playGameBtn || !modal || !canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  const LOGICAL_W = 720;
+  const LOGICAL_H = 300;
+  const GROUND_Y = 246;
+  const PLAYER_X = 76;
+  const PLAYER_SIZE = 76;
+  const GRAVITY = 1980;
+  const JUMP_VEL = -665;
+
+  let isOpen = false;
+  let rafId = null;
+  let lastTs = null;
+  let lastStickerIndex = -1;
+
+  let avatarImg = new Image();
+  let avatarReady = false;
+
+  let isGameOver = false;
+  let hasJumpedOnce = false;
+  let score = 0;
+  let bestScore = 0;
+  try {
+    bestScore = Number(localStorage.getItem("cirendang_dino_best") || 0) || 0;
+  } catch (_) {}
+
+  let speed = 310;
+  let jumpY = 0; // height above ground (>= 0)
+  let vy = 0;
+  let jumpBuffer = 0;
+  let hopPhase = 0;
+  let prevSinSign = 1;
+  let spawnTimer = 1.25;
+  let groundScroll = 0;
+  let obstacles = [];
+  let dusts = [];
+
+  function formatScore(n) {
+    return String(Math.floor(n)).padStart(5, "0");
+  }
+
+  function updateScoreUI() {
+    if (scoreEl) scoreEl.textContent = formatScore(score);
+    if (bestEl) bestEl.textContent = formatScore(bestScore);
+  }
+
+  function resizeCanvasDPR() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = LOGICAL_W * dpr;
+    canvas.height = LOGICAL_H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function pickRandomAvatar() {
+    if (!FLOAT_STICKERS.length) return;
+    let idx = Math.floor(Math.random() * FLOAT_STICKERS.length);
+    if (FLOAT_STICKERS.length > 1 && idx === lastStickerIndex) {
+      idx = (idx + 1 + Math.floor(Math.random() * (FLOAT_STICKERS.length - 1))) % FLOAT_STICKERS.length;
+    }
+    lastStickerIndex = idx;
+    avatarReady = false;
+    avatarImg = new Image();
+    avatarImg.onload = () => {
+      avatarReady = true;
+    };
+    avatarImg.src = FLOAT_STICKERS[idx];
+    if (avatarImg.complete && avatarImg.naturalWidth > 0) {
+      avatarReady = true;
+    }
+  }
+
+  function spawnBoxCluster() {
+    const roll = Math.random();
+    const boxes = [];
+    if (roll < 0.55) {
+      // Single box
+      const w = 28 + Math.random() * 10;
+      const h = 34 + Math.random() * 14;
+      boxes.push({ x: LOGICAL_W + 20, w, h });
+    } else if (roll < 0.85 && score > 80) {
+      // Double box side-by-side
+      const w1 = 24 + Math.random() * 6;
+      const h1 = 30 + Math.random() * 10;
+      const w2 = 24 + Math.random() * 6;
+      const h2 = 32 + Math.random() * 12;
+      boxes.push({ x: LOGICAL_W + 20, w: w1, h: h1 });
+      boxes.push({ x: LOGICAL_W + 20 + w1 + 4, w: w2, h: h2 });
+    } else {
+      // Tall box
+      const w = 28 + Math.random() * 8;
+      const h = score > 160 ? 52 : 42;
+      boxes.push({ x: LOGICAL_W + 20, w, h });
+    }
+    obstacles.push(...boxes);
+  }
+
+  function emitDust(count) {
+    for (let i = 0; i < count; i++) {
+      dusts.push({
+        x: PLAYER_X + PLAYER_SIZE * 0.42 + (Math.random() - 0.5) * 12,
+        y: GROUND_Y - 1 - Math.random() * 3,
+        vx: -speed * 0.35 - Math.random() * 45,
+        vy: -18 - Math.random() * 28,
+        r: 1.8 + Math.random() * 2,
+        life: 0.35 + Math.random() * 0.2,
+        maxLife: 0.55
+      });
+    }
+  }
+
+  function triggerJump() {
+    if (!isOpen) return;
+    if (isGameOver) {
+      resetRun();
+      return;
+    }
+    hasJumpedOnce = true;
+    jumpBuffer = 0.12;
+  }
+
+  function resetRun() {
+    isGameOver = false;
+    score = 0;
+    speed = 310;
+    jumpY = 0;
+    vy = 0;
+    jumpBuffer = 0;
+    hopPhase = 0;
+    prevSinSign = 1;
+    spawnTimer = 1.15;
+    obstacles = [];
+    dusts = [];
+    if (overlay) overlay.hidden = true;
+    updateScoreUI();
+  }
+
+  function openGame() {
+    isOpen = true;
+    modal.hidden = false;
+    resizeCanvasDPR();
+    pickRandomAvatar();
+    resetRun();
+    lastTs = null;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(gameLoop);
+  }
+
+  function closeGame() {
+    isOpen = false;
+    modal.hidden = true;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  function drawScene() {
+    ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+    // Subtle ground track & scrolling dashes
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.32)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, GROUND_Y);
+    ctx.lineTo(LOGICAL_W, GROUND_Y);
+    ctx.stroke();
+
+    ctx.fillStyle = "rgba(230, 201, 137, 0.28)";
+    for (let gx = -(groundScroll % 44); gx < LOGICAL_W; gx += 44) {
+      ctx.fillRect(gx, GROUND_Y + 8, 16, 2);
+      ctx.fillRect(gx + 24, GROUND_Y + 14, 7, 1.5);
+    }
+
+    // Subtle prompt before first jump
+    if (!hasJumpedOnce && !isGameOver) {
+      ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+      ctx.font = "500 13px Montserrat, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Ketuk atau tekan Spasi untuk lompat", LOGICAL_W / 2, 54);
+    }
+
+    // Dust puffs from tuk-tuk-tuk hops
+    dusts.forEach((d) => {
+      const alpha = Math.max(0, d.life / d.maxLife) * 0.55;
+      ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Box obstacles ("kotak2 saja")
+    obstacles.forEach((b) => {
+      const bx = b.x;
+      const by = GROUND_Y - b.h;
+      ctx.fillStyle = "#1d1b22";
+      ctx.fillRect(bx, by, b.w, b.h);
+
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(bx, by, b.w, b.h);
+
+      // Subtle inner gold accent border
+      ctx.strokeStyle = "rgba(230, 201, 137, 0.55)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx + 4, by + 4, Math.max(2, b.w - 8), Math.max(2, b.h - 8));
+    });
+
+    // Player sticker with tuk-tuk-tuk mini hops when running
+    let drawW = PLAYER_SIZE;
+    let drawH = PLAYER_SIZE;
+    if (avatarReady && avatarImg.naturalWidth > 0 && avatarImg.naturalHeight > 0) {
+      const ratio = avatarImg.naturalWidth / avatarImg.naturalHeight;
+      if (ratio >= 1) {
+        drawH = PLAYER_SIZE / ratio;
+      } else {
+        drawW = PLAYER_SIZE * ratio;
+      }
+    }
+
+    const isGrounded = jumpY <= 0.5;
+    const hopWave = isGrounded && !isGameOver ? Math.abs(Math.sin(hopPhase)) : 0;
+    const hopOffset = hopWave * 11;
+
+    let scaleX = 1;
+    let scaleY = 1;
+    let tilt = 0;
+
+    if (isGrounded && !isGameOver) {
+      if (hopWave < 0.18) {
+        scaleX = 1.07;
+        scaleY = 0.92;
+      } else {
+        scaleX = 0.96;
+        scaleY = 1.04;
+      }
+      tilt = Math.sin(hopPhase) * 0.13;
+    } else if (!isGrounded) {
+      tilt = Math.max(-0.22, Math.min(0.22, vy / 2600));
+    }
+
+    const cx = PLAYER_X + PLAYER_SIZE / 2;
+    const bottomY = GROUND_Y - jumpY - hopOffset;
+
+    // Ground shadow shrinks as player jumps higher
+    const totalLift = jumpY + hopOffset;
+    const shadowAlpha = Math.max(0.12, 0.45 - totalLift / 220);
+    const shadowRx = Math.max(10, (drawW * 0.42) * (1 - totalLift / 240));
+    ctx.fillStyle = `rgba(0, 0, 0, ${shadowAlpha.toFixed(2)})`;
+    ctx.beginPath();
+    ctx.ellipse(cx, GROUND_Y + 2, shadowRx, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(cx, bottomY - drawH / 2);
+    ctx.rotate(tilt);
+    ctx.scale(scaleX, scaleY);
+    if (avatarReady) {
+      ctx.drawImage(avatarImg, -drawW / 2, -drawH / 2, drawW, drawH);
+    } else {
+      ctx.fillStyle = "#e6c989";
+      ctx.beginPath();
+      ctx.arc(0, 0, PLAYER_SIZE * 0.38, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function gameLoop(ts) {
+    if (!isOpen) return;
+    if (lastTs === null) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+
+    if (!isGameOver) {
+      speed = Math.min(640, 310 + score * 0.28);
+      score += dt * 16;
+      groundScroll += speed * dt;
+
+      // Tuk-tuk-tuk hopping rhythm while grounded
+      if (jumpY <= 0.5) {
+        hopPhase += dt * 15;
+        const curSign = Math.sin(hopPhase) >= 0 ? 1 : -1;
+        if (curSign !== prevSinSign) {
+          emitDust(2);
+          prevSinSign = curSign;
+        }
+      }
+
+      // Jump buffer & vertical physics
+      if (jumpBuffer > 0) {
+        jumpBuffer -= dt;
+        if (jumpY <= 0.5) {
+          vy = JUMP_VEL;
+          jumpY = 1;
+          jumpBuffer = 0;
+          emitDust(4);
+        }
+      }
+
+      if (jumpY > 0 || vy < 0) {
+        vy += GRAVITY * dt;
+        jumpY -= vy * dt;
+        if (jumpY <= 0) {
+          jumpY = 0;
+          vy = 0;
+          emitDust(4);
+        }
+      }
+
+      // Spawn & move boxes
+      spawnTimer -= dt;
+      if (spawnTimer <= 0) {
+        spawnBoxCluster();
+        const minGap = Math.max(0.75, 1.35 - (speed - 310) / 800);
+        spawnTimer = minGap + Math.random() * 0.75;
+      }
+
+      for (let i = obstacles.length - 1; i >= 0; i--) {
+        obstacles[i].x -= speed * dt;
+        if (obstacles[i].x + obstacles[i].w < -30) {
+          obstacles.splice(i, 1);
+        }
+      }
+
+      for (let i = dusts.length - 1; i >= 0; i--) {
+        dusts[i].x += dusts[i].vx * dt;
+        dusts[i].y += dusts[i].vy * dt;
+        dusts[i].life -= dt;
+        if (dusts[i].life <= 0) {
+          dusts.splice(i, 1);
+        }
+      }
+
+      // Forgiving hitbox collision check
+      const pLeft = PLAYER_X + 14;
+      const pRight = PLAYER_X + PLAYER_SIZE - 14;
+      const pBottom = GROUND_Y - jumpY - 5;
+      const pTop = pBottom - PLAYER_SIZE + 14;
+
+      for (let i = 0; i < obstacles.length; i++) {
+        const b = obstacles[i];
+        const bLeft = b.x + 3;
+        const bRight = b.x + b.w - 3;
+        const bTop = GROUND_Y - b.h + 3;
+        const bBottom = GROUND_Y;
+        if (pRight > bLeft && pLeft < bRight && pBottom > bTop && pTop < bBottom) {
+          isGameOver = true;
+          if (score > bestScore) {
+            bestScore = Math.floor(score);
+            try {
+              localStorage.setItem("cirendang_dino_best", String(bestScore));
+            } catch (_) {}
+          }
+          if (overScoreEl) {
+            overScoreEl.textContent = `Skor: ${Math.floor(score)}  •  Terbaik: ${bestScore}`;
+          }
+          if (overlay) overlay.hidden = false;
+          break;
+        }
+      }
+
+      updateScoreUI();
+    }
+
+    drawScene();
+    rafId = requestAnimationFrame(gameLoop);
+  }
+
+  playGameBtn.addEventListener("click", openGame);
+  if (closeBtn) closeBtn.addEventListener("click", closeGame);
+  if (retryBtn) {
+    retryBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      resetRun();
+    });
+  }
+
+  if (stageEl) {
+    stageEl.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      e.preventDefault();
+      triggerJump();
+    });
+  }
+
+  modal.addEventListener("pointerdown", (e) => {
+    if (e.target === modal) {
+      closeGame();
+    }
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (!isOpen) return;
+    if (e.code === "Space" || e.code === "ArrowUp" || e.key === "w" || e.key === "W") {
+      e.preventDefault();
+      triggerJump();
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      closeGame();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (isOpen) resizeCanvasDPR();
   });
 })();
 
